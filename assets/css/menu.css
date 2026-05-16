@@ -1,0 +1,110 @@
+@charset "utf-8";
+
+/* =========================
+ハンバーガーメニューのボタン
+========================= */
+.openbtn {
+  display: none;
+  position: absolute; /* headerの左上(0,0)を基準にする */
+  right: 5%;
+  top: 50%; /* 上から50%の位置 */
+  transform: translateY(-50%); /* 自身の高さの半分戻して、89pxのど真ん中に配置 */
+  width: 50px;
+  height: 50px;
+  background-color: #272727;
+  z-index: 9999;
+}
+.openbtn:hover,
+.openbtn:focus {
+  background-color: #585b5b;
+}
+.openbtn-border {
+  position: absolute;
+  right: 25%;
+  width: 25px;
+  height: 2px;
+  background-color: #ffffff;
+  transition: all 0.3s ease-out; /* ボタンのすべての変化を0.3秒かけて、最後はふんわり着地するように動かすようにする*/
+}
+.openbtn-border:nth-of-type(1) {
+  top: 25%;
+}
+.openbtn-border:nth-of-type(2) {
+  top: 47%;
+}
+.openbtn-border:nth-of-type(3) {
+  bottom: 25%;
+}
+
+/* activeクラスが付いて✖に変化 */
+.openbtn.active .openbtn-border:nth-of-type(1) {
+  transform: translateY(11px) rotate(-45deg); /* 元の位置(25%)から、中央付近まで下ろして回転させる */
+}
+.openbtn.active .openbtn-border:nth-of-type(2) {
+  opacity: 0;
+}
+.openbtn.active .openbtn-border:nth-of-type(3) {
+  transform: translateY(-11px) rotate(45deg); /* 元の位置(bottom: 25%)から、中央付近まで上げて回転させる */
+}
+
+/* =========================
+ハンバーガーメニュー
+========================= */
+/* 通常時 */
+#gnav {
+  position: fixed;
+  z-index: 30;
+  top: 85px; /* 最初からこの位置に固定 */
+  left: 0;
+  width: 100%;
+  /* 高さを少し多めに取り、dvhでスマホ最適化 */
+  height: 110vh; /* 古いブラウザ用 */
+  height: 110dvh; /* スマホのアドレスバーの変化に対応 */
+  background-color: #272727;
+  /* 1. topの代わりにtransformで画面の上に飛ばす */
+  transform: translateY(-110%);
+  opacity: 0;
+  /* 2. transitionもtransformに変更 */
+  transition: transform 0.3s ease-in, opacity 0.2s ease-in;
+}
+/* 表示時 */
+#gnav.panelactive {
+  /* 3. 元の位置（0）に戻す */
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+}
+#gnav .gnav-list {
+  display: none;
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+#gnav.panelactive .gnav-list {
+  display: block;
+}
+.gnav-list__item a {
+  display: inline-block;
+  color: #ffffff;
+  font-family: "Times New Roman", "YuMincho", "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+  font-size: 1.5rem;
+  padding: 15px;
+  border: 2px solid #272727;
+  border-radius: 5px;
+}
+.gnav-list__item a:hover,
+.gnav-list__item a:focus {
+  border-bottom: 2px solid #ffffff;
+  border-radius: 5px;
+}
+
+/* =========================
+1200px以下
+========================= */
+@media (max-width: 1200px) {
+    .openbtn {
+    display: block;
+  }
+}

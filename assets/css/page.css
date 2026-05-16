@@ -86,6 +86,7 @@ input[type="search"],
 textarea {
   border: 1px solid #666666;
   -webkit-appearance: none; /* iOS特有のデフォルトスタイル（影など）をリセット */
+  appearance: none; /* モダンブラウザ用の標準プロパティを追加 */
   border-radius: 0; /* 角丸が不要な場合は追加 */
   opacity: 1; /* 透明度を100%にする */
 }
