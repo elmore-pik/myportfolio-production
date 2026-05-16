@@ -1,0 +1,724 @@
+@charset "utf-8";
+
+/* =====================================
+共通項目
+===================================== */
+/* 共通のタイトルスタイル */
+.title-box {
+  background-color: #272727;
+  padding-top: 90px; /* Worksなど広めの余白*/
+}
+
+/* タイトル文字を白くする */
+.white-heading {
+  color: #ffffff;
+}
+.title-box__inner {
+  padding: 30px 0;
+}
+.title-box__inner .heading {
+  display: inline-block;
+  margin-bottom: 0; /*タイトルのマージンボトム0*/
+  line-height: 1.3em;
+}
+
+/* コンテンツの見出し */
+.heading {
+  font-size: 3.125rem;
+}
+.heading-sub {
+  padding-left: 15px;
+}
+
+/* 各項目のマージンボトム */
+.sub-bottom {
+  margin-bottom: 40px;
+}
+
+/* 各項目内にあるマージン */
+.small-bottom {
+  margin-bottom: 25px;
+}
+
+/* input */
+input[type="submit"] {
+  border: none;
+}
+
+/* .page-スラッグで制御 */
+.page-about .section-bottom {
+  border-bottom: none;
+}
+.page-privacy-policy .section-bottom {
+  font-size: 0.95rem;
+}
+
+/* パンくずリストのリンク */
+/* Websiteのリンク */
+/* 参考サイトのリンク */
+/* サイトマップのリンク */
+.breadcrumb-box__list a,
+.work-name__uri,
+.reference-link,
+.page-id-149 .aioseo-html-sitemap ul li a {
+  display: inline-block;
+  text-decoration: underline;
+  color: #272727;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.breadcrumb-box__list a:hover,
+.breadcrumb-box__list:focus,
+.work-name__uri:hover,
+.work-name__uri:focus,
+.reference-link:hover,
+.reference-link:focus,
+.page-id-149 .aioseo-html-sitemap ul li a:hover,
+.page-id-149 .aioseo-html-sitemap ul li a:focus {
+  color: #1a73e8;
+  text-decoration: underline;
+}
+
+/* スマホ・タブレット（Chrome, Edge）の入力欄の線をパキッとさせる */
+input[type="text"],
+input[type="email"],
+input[type="search"],
+textarea {
+  border: 1px solid #666666;
+  -webkit-appearance: none; /* iOS特有のデフォルトスタイル（影など）をリセット */
+  border-radius: 0; /* 角丸が不要な場合は追加 */
+  opacity: 1; /* 透明度を100%にする */
+}
+
+/* スマホ・タブレット（特にSafari）の入力欄の線をパキッとさせる */
+input[type="search"] {
+  -webkit-appearance: none; /* Safari独自のスタイルを完全に無効化 */
+  appearance: none; /* 標準的なスタイル無効化 */
+  border: 1px solid #666666; /* 線を強制的に表示 */
+  border-radius: 0; /* 角丸を強制的にゼロにする */
+  background-color: #ffffff; /* 背景色を白で固定 */
+  box-shadow: none; /* Safari特有の内側の影を消す */
+}
+
+/* セレクトボックスの線を全ブラウザで統一する */
+select {
+  -webkit-appearance: none; /* Chrome, Safari, Edge のデフォルトデザインを解除 */
+  -moz-appearance: none; /* Firefox のデフォルトデザインを解除 */
+  appearance: none; /* 標準のデザインを解除 */
+  /* 線をハッキリ指定 */
+  border: 1px solid #666666; /* 太さと色を固定 */
+  border-radius: 0; /* 勝手につく角丸を強制的にゼロにする */
+  background-color: #ffffff; /* 背景を白にして線を際立たせる */
+  padding: 5px 30px 5px 10px; /* 文字と線の間の余白 */
+  cursor: pointer;
+}
+
+/* =====================================
+パンくずリスト
+===================================== */
+.breadcrumb-box {
+  padding: 20px 0 55px 0;
+}
+.breadcrumb-box__list {
+  display: flex;
+  flex-wrap: wrap;
+}
+.breadcrumb-box__list li {
+  display: flex;
+}
+.breadcrumb-box__list li:not(:last-child)::after {
+  content: "›";
+  padding: 0 .6em;
+}
+
+/* =====================================
+スキル
+===================================== */
+.skills-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 55px;
+}
+.skills-box__list dt {
+  display: block;
+  text-align: center;
+  padding: 30px;
+  background-color: #f2eeee;
+}
+.skills-box__list dt img {
+  width: 80%;
+}
+.skills-box__title {
+  font-size: 1.5rem;
+  margin: 25px 0;
+  text-align: center;
+}
+.skills-box__outline {
+  margin-bottom: 25px;
+}
+.skills-box__subtitle {
+  text-decoration: underline;
+}
+.skills-box__tool {
+  display: flex;
+  flex-wrap: wrap;
+  list-style-type: none;
+}
+.skills-box__tool li:not(:last-child)::after {
+  content: "/";
+  padding: 0 0.4em;
+}
+
+/* =====================================
+職歴
+===================================== */
+.career-box {
+	display: flex;
+	flex-direction: column;
+	gap: 35px;
+}
+.career-box__list {
+	display: grid;
+	grid-template-columns: 200px 2fr;
+	gap: 30px;
+}
+.career-box__datetime {
+	border-right: 2px solid #272727;
+	height: 150px;
+}
+.career-box__title {
+	font-size: 1.3rem;
+	margin-bottom: 20px;
+}
+
+/* =====================================
+制作物一覧
+===================================== */
+.works-box {
+  display: grid;
+  grid-template-columns: 92px 2fr;
+  gap: 95px;
+}
+
+/* サイトバー */
+.works-box__sidemenu {
+  position: relative;
+}
+.tab-list {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.tab-list li a,
+.select-box select,
+.select-box select option {
+  font-size: 1.25rem;
+}
+.tab {
+  display: flex;
+  align-items: center;
+}
+.tab::before {
+  content: "";
+  width: 3px;
+  height: 20px;
+  background-color: #fffef8;
+  margin-right: 5px;
+}
+.tab:hover::before,
+.tab:focus::before,
+.tab.active::before {
+  content: "";
+  width: 3px;
+  height: 20px;
+  background-color: #f33333;
+  margin-right: 5px;
+}
+.select-box,
+.works-box__main .content {
+  display: none; /*はじめは非表示*/
+}
+.works-box__main .content.show {
+  display: block; /*showクラスが付与されたら表示*/
+}
+
+/* 制作物リスト */
+.works-box__content .heading {
+  line-height: 0.7em;
+}
+.works-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+.works-list__title {
+  font-size: 1.3rem;
+}
+.works-list__item img {
+  height: auto;
+  object-fit: cover;
+}
+/* サムネイルの高さ */
+.thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3; /* 4:3に設定 */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* 制作物の詳細ページ */
+.works-images {
+  display: block;
+  text-align: center;
+  margin-bottom: 30px;
+}
+.website-box,
+.dtp-box {
+  display: grid;
+  gap: 80px;
+}
+.website-box {
+  grid-template-columns: 2fr 1fr;
+}
+.dtp-box {
+  grid-template-columns: 1fr 1fr;
+}
+.device-size {
+  font-weight: bold;
+  padding-bottom: 10px;
+}
+.work-name__title {
+  font-size: 3.125rem;
+  line-height: 1.1em;
+  margin-bottom: 10px;
+}
+.work-name__sub {
+  font-size: 1.5625rem;
+  font-weight: normal;
+  margin-bottom: 10px;
+}
+.work-name__item01,
+.work-name__item02 {
+  display: grid;
+  margin-bottom: 7px;
+}
+.work-name__item01 {
+  grid-template-columns: 70px 1fr;
+}
+.work-name__item02 {
+  grid-template-columns: 100px 1fr;
+}
+.work-name__item01 dt,
+.work-name__item02 dt {
+  font-weight: bold;
+}
+.subheading {
+  font-size: 1.5625rem;
+  margin-bottom: 20px;
+  border-left: 8px solid #2665D1;
+  padding-left: 10px;
+}
+.unordered-list {
+  padding-left: 1em;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: normal;
+}
+.unordered-list__circle {
+  padding-left: 1em;
+  margin-top: 10px;
+}
+.ordered-list {
+    list-style-type: decimal;
+    line-height: 1.5em;
+    padding-left: 1.3em;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-size: 1.375rem;
+    font-weight: bold;
+}
+
+/* =====================================
+お問い合わせフォーム
+===================================== */
+.contact-text {
+  margin-bottom: 70px;
+}
+.contact-box__list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.username,
+.userfurigana,
+.useremail,
+#message {
+  width: 100%;
+  padding: 10px;
+  font-size: 1.1rem;
+  line-height: 1.5em;
+}
+.contact-box__header {
+  font-weight: bold;
+  font-size: 1.3rem;
+  padding-bottom: 15px;
+}
+.required {
+  display: inline-block;
+  background-color: #c81313;
+  color: #ffffff;
+  padding: 5px 10px;
+  font-size: 1.1rem;
+  margin-left: 10px;
+}
+.send-btn {
+  background-color: #272727;
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 0 auto;
+  width: 260px;
+  padding: 15px;
+  font-size: 1.2rem;
+  color: #ffffff;
+  transition: 0.3s ease-in-out;
+}
+.send-btn:hover,
+.send-btn:focus {
+  background-color: #cac8c5;
+  color: #272727;
+}
+.send-btn::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-top: 3px solid #ffffff;
+  border-right: 3px solid #ffffff;
+  transform: rotate(45deg) translateY(-50%);
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transition: 0.3 ease-in-out;
+}
+.send-btn:hover:after,
+.send-btn:focus::after {
+  border-color: #272727;
+}
+.input-box,
+.return-box {
+  display: flex;
+  justify-content: center;
+}
+.green-btn,
+.red-btn,
+.gray-btn {
+  padding: 15px;
+  font-size: 1.2rem;
+  color: #ffffff;
+  text-align: center;
+}
+.input-box .red-btn,
+.confirm-box .red-btn {
+  background-color: #c81313;
+  border: 1px solid #c81313;
+}
+.input-box .green-btn {
+  background-color: #078925;
+  border: 1px solid #078925;
+}
+.input-box .green-btn,
+.input-box .red-btn,
+.return-box .gray-btn {
+  width: 260px;
+  height: 62px;
+}
+.gray-btn {
+  background-color: #676464;
+  border: 1px solid #676464;
+}
+.confirm-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 50%;
+  gap: 40px;
+  margin: auto;
+}
+.error {
+  color: #c81313;
+  margin-top: 10px;
+}
+.message-box {
+  word-wrap: break-word; /*長い単語がコンテナの幅を超えると場合は、単語を途中で改行して表示するようにする（横スクロール防止*/
+  white-space: pre-wrap; /*必要に応じて単語の途中で改行する*/
+}
+
+/* =====================================
+プライバシーポリシー
+===================================== */
+.policy-title {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+/* =====================================
+本番環境サイトマップ用（page-id-149）
+===================================== */
+/* サイトマップ内の見出し（h4） */
+.page-id-149 .aioseo-html-sitemap h4 {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 2em 0 1em;
+  padding-bottom: 5px;
+  border-left: none;
+  border-bottom: 1px solid #2665D1;
+  display: inline-block;
+}
+
+/* サイト内の全要素：改行を許可し、横並びを解除 */
+.page-id-149 .aioseo-html-sitemap,
+.page-id-149 .aioseo-html-sitemap * {
+  white-space: normal !important; /* 共通設定の残響をここで完全消去 */
+  flex: none !important; /* 横並びを解除 */
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* リスト項目：標準の「・」を活かして整列 */
+.page-id-149 .aioseo-html-sitemap ul li {
+  display: list-item !important; /* リスト形式に戻す */
+  list-style-type: disc !important;
+  list-style-position: outside !important;
+  margin-left: 1.5em !important;
+  margin-bottom: 12px !important;
+}
+
+/* リンク：共通設定の inline-block を上書きして「文字」に戻す */
+.page-id-149 .aioseo-html-sitemap ul li a {
+  display: inline !important; /* 塊(inline-block)から文字(inline)へ */
+  word-break: break-all !important; /* どこでも折る */
+  overflow-wrap: anywhere !important; /* Safari, Chrome, Edge対応 */
+  line-height: 1.6 !important;
+}
+
+/* =====================================
+reCAPTCHA バッジ（お問い合わせページのみ）
+===================================== */
+.grecaptcha-badge {
+  right: auto !important;
+  left: 2% !important;
+  bottom: 2% !important;
+}
+
+/* =====================================
+ブレークポイント1180px以下
+===================================== */
+@media screen and (max-width: 1180px) {
+  .works-box .works-list {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0;
+  }
+}
+
+/* =====================================
+ブレークポイント1030px以下
+===================================== */
+@media screen and (max-width: 1030px) {
+  /* スキル */
+  .skills-box {
+    grid-template-columns: 1fr 1fr;
+  }
+	
+  /*キャリア*/
+   .career-box__list {
+      grid-template-columns: 1fr;
+	    gap: 15px;
+   }
+  .career-box__datetime {
+    border-right: none;
+    border-bottom: 2px solid #272727;
+    height: 35px;
+    padding-right: 0;
+    width: 100%;
+  }
+  .career-box__outline {
+    padding-left: 0;
+  }
+  .career-box__title {
+    margin-bottom: 10px;
+  }
+
+  /* 制作物 */
+  .works-box__sidemenu {
+    display: none; /*サイドバーを非表示*/
+  }
+
+  /* セレクトボックス */
+  .select-box {
+    display: block; /*セレクトボックスを表示*/
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  #select {
+    width: 30%;
+    border-left: 3px solid #f33333; /*セレクトの左側に赤いボーダー*/
+  }
+  .works-box {
+    grid-template-columns: 1fr;
+  }
+  .contact-menu {
+    opacity: 1;
+  }
+
+  /* 作品の詳細詳細ページ */
+  .florist-images__item {
+      width: 90%;
+  }
+
+  /* 中見出し */
+  .heading {
+    margin-bottom: 30px;
+  }
+  .heading-sub {
+    display: block;
+    line-height: 2em;
+    padding-left: 0;
+  }
+}
+
+/* =====================================
+ブレークポイント960px以下
+===================================== */
+@media screen and (max-width: 960px) {
+    /* 制作物とブログのレイアウトは１カラム */
+   .works-list--home {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* ====================================
+ブレークポイント768px以下
+==================================== */
+@media screen and (max-width: 768px) {
+   .skills-box,
+   .website-box,
+   .works-box .works-list {
+     grid-template-columns: 1fr;
+   }
+
+   /* 制作物 */
+   .works-list__title {
+    font-size: 1rem;
+   }
+
+
+   /* 作品の詳細ページ */
+  .website-box {
+    gap: 50px;
+  }
+  .dtp-box {
+    grid-template-columns: 1fr;
+  }
+
+  /* お問い合わせページ */
+  .confirm-box {
+    width: 100%;
+  }
+
+  /* プライバシーポリシー */
+  .policy-title {
+    font-size: 1.5625rem;
+  }
+}
+
+/* ====================================
+ブレークポイント603px以下
+==================================== */
+@media screen and (max-width: 603px) {
+  /* ブログのタイトル */
+  .blog-box__title {
+    font-size: 1.875rem;
+  }
+  /* 大見出し */
+  .major-heading {
+    font-size: 1.5625rem;
+  }
+  /* 中見出し */
+  .subheading {
+    font-size: 1.25rem;
+  }
+  /* 小見出し */
+  .small-heading {
+    font-size: 1rem;
+  }
+
+  /* 本のタイトル */
+  .book-box__title {
+    font-size: 1.2rem;
+  }
+
+  /* ブログの詳細ページ */
+  .book-box {
+    grid-template-columns: 1fr;
+  }
+  .book-box__left {
+    display: flex;
+    justify-content: center;
+  }
+  .book-box__photo {
+    width: 40%;
+    height: auto;
+  }
+}
+
+/* ====================================
+ブレークポイント566px以下
+==================================== */
+@media screen and (max-width: 566px) {
+  /* 作品の詳細ページ */
+  .work-name__title {
+    font-size: 1.875rem;
+  }
+  .work-name__sub {
+    font-size: 1.125rem;
+  }
+
+  /* 見出し */
+  .title-box__inner .heading {
+    font-size: 3rem;
+  }
+
+  /* 大見出し */
+  .heading {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+  }
+  .heading-sub {
+    font-size: 1rem;
+  }
+
+  /* 各カテゴリーのセレクトボックス幅を30%から50%に変更 */
+  #select {
+    width: 60%;
+  }
+}
+
+/* ====================================
+ブレークポイント402px以下
+==================================== */
+@media screen and (max-width: 402px) {
+  /* 制作物 */
+  .work-name__item01,
+  .work-name__item02 {
+    display: block;
+  }
+}
