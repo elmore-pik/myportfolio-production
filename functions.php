@@ -41,8 +41,8 @@ function enqueue_theme_assets() {
       wp_deregister_script('jquery');
         wp_enqueue_script('jquery', 'https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js', [], '3.7.1', true);
 
-        // 共通JS
-        wp_enqueue_script('lunabel-common-js', get_template_directory_uri() . '/assets/js/common.js', ['jquery'], null, true);
+        // 共通JS（バージョンを自動更新）
+        wp_enqueue_script('lunabel-common-js', get_template_directory_uri() . '/assets/js/common.js', ['jquery'], filemtime(get_template_directory() . '/assets/js/common.js'), true);
 
         // --- Blog関連ページの場合のみ blog.js　を読み込む ---
         if (is_singular('blog') || is_post_type_archive('blog') || is_front_page() || is_tag() || is_date() || is_search()) {
