@@ -30,6 +30,18 @@
   padding-left: 15px;
 }
 
+/* 見出し */
+.subheading {	
+  font-size: 1.5625rem;	
+  margin-bottom: 20px;	
+  border-left: 8px solid #2665D1;	
+  padding-left: 10px;	
+}	
+.subheading-minor {	
+  font-size: 1.125rem;	
+  padding: 5px 0;	
+}
+
 /* 各項目のマージンボトム */
 .sub-bottom {
   margin-bottom: 40px;
