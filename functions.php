@@ -629,7 +629,7 @@ add_action('wp_mail_failed', function ($wp_error) {
     error_log("data: " . print_r($wp_error->get_error_data(), true));
 });
 
-// カスタム投稿 blog のタグ・アーカイブ・検索を正しく機能させる
+// カスタム投稿 blog のタグ・アーカイブ・検索を正しく機能させる＆タグ名も検索対象に含める
 function fix_blog_archive_query($query) {
     // 管理画面やメインクエリ以外は無視
     if (is_admin() || ! $query->is_main_query()) {
@@ -643,8 +643,48 @@ function fix_blog_archive_query($query) {
             $query->set('post_type', 'blog');
         }
     }
+
+    // 検索ページ（is_search）かつメインクエリの場合、タグ名も検索対象に含める
+    if (!is_admin() && $query->is_main_query() && $query->is_search()) {
+      add_filter('posts_join', 'search_join_tags');
+      add_filter('posts_where', 'search_where_tags');
+      add_filter('posts_groupby', 'search_groupby_tags');
+    }
 }
 add_action('pre_get_posts', 'fix_blog_archive_query');
+
+// SQLの結合（タグテーブルをJOIN）
+function search_join_tags($join) {
+  global $wpdb;
+  $join .= " LEFT JOIN {$wpdb->term_relationships} tr ON {$wpdb->posts}.ID = tr.object_id ";
+  $join .= " LEFT JOIN {$wpdb->term_taxonomy} tt ON tr.term_taxonomy_id = tt.term_taxonomy_id ";
+  $join .= " LEFT JOIN {$wpdb->terms} t ON tt.term_id = t.term_id ";
+  return $join;
+}
+
+// SQLの検索条件（タイトル OR 本文 OR タグ名）
+function search_where_tags($where) {
+  global $wpdb;
+  $search = get_search_query();
+
+    if ($search) {
+      $where = preg_replace(
+        "/\(\s*{$wpdb->posts}\.post_title\s+LIKE\s+(\'[^\']+\')\s*\)/",
+        "({$wpdb->posts}.post_title LIKE $1) OR (t.name LIKE $1)",
+        $where
+      );
+    }
+    return $where;
+}
+
+// グループ化（重複記事を除外）
+function search_groupby_tags($groupby) {
+  global $wpdb;
+  if (empty($groupby)) {
+    $groupby = "{$wpdb->posts}.ID";
+  }
+  return $groupby;
+}
 
 // reCAPTCHA v3 のスクリプトを特定のページでのみ読み込む
 function enqueue_recaptcha_script() {

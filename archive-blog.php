@@ -15,8 +15,7 @@ get_header();
           <div class="blog-box__left">
             <?php if (is_search()) : // 検索結果の場合 ?>
               <h1 class="heading">
-                Search: <?php echo get_search_query(); ?>
-                <span class="heading-sub">「<?php echo get_search_query(); ?>」の検索結果</span>
+                「<?php echo get_search_query(); ?>」の検索結果
               </h1>
 
               <?php if ($wp_query->found_posts > 0) : // 1件以上ある場合  ?>
@@ -61,6 +60,8 @@ get_header();
                 <?php while (have_posts()) : the_post(); ?>
               <li class="blog-list__item">
                 <a href="<?php the_permalink(); ?>">
+                  <!-- 1. カード全体のリンクを「タイトル（またはアイキャッチ）」までにする、あるいはCSSで処理する -->
+                  <!-- <span class="blog-list__link-box"> -->
                   <!-- アイキャッチ画像ここから -->
                   <?php if (has_post_thumbnail()) : ?>
                     <img class="blog-list__images" src="<?php echo get_the_post_thumbnail_url(get_the_ID(), 'large'); ?>" alt="<?php the_title_attribute(); ?>">
@@ -74,8 +75,8 @@ get_header();
                   <!-- タイトルここから -->
                   <p class="blog-list__title"><?php the_title(); ?></p>
                   <!-- タイトルここまで -->
-
-                  <!-- タグここから -->
+                </a>
+                  <!-- タグここから（※<a>の外に出すことで構造の崩れを防ぐ） -->
                   <ul class="tag-name">
                     <?php
                       $tags = get_the_tags();
@@ -102,7 +103,6 @@ get_header();
                     <!-- 著者名の表示 -->
                     <p class="post-author">著者：<?php the_author(); ?></p>
                   </div>
-                </a>
               </li>
               <?php endwhile; ?>
               <?php else : ?>

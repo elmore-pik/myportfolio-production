@@ -3,6 +3,10 @@
 /* =====================================
 共通項目
 ===================================== */
+/* 固定ヘッダーによってアンカーリンク先の見出しが隠れてしまう問題をscroll-padding-topで解消 */
+html {
+  scroll-padding-top: 100px;
+}
 /* ブログページ：２カラム */
 .blog-list--archive {
   display: grid;
@@ -169,6 +173,8 @@
   text-align: center;
   padding-bottom: 20px;
 }
+
+/* h2の見出し */
 .major-heading {
   font-size: 1.875rem;
   border-top: 8px solid #2665D1;
@@ -176,6 +182,16 @@
   padding: 15px 0;
   margin-bottom: 25px;
 }
+
+/* h3の見出し */
+.blog-box__subheading {
+font-size: 1.25rem;
+padding: 0.2em 0.5em;
+background: transparent;
+border-left: solid 15px #91b0e6;
+margin-bottom: 15px;
+}
+
 .blog-box__text {
   margin-bottom: 25px;
 }
@@ -302,6 +318,47 @@
   width: 100% !important;
   height: auto !important;
   display: block;
+}
+
+/* 共通のテーブルスタイル（枠線・パディングなど） */
+.c-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border: 1px solid #272727; /* テーブル全体の外枠に色をつける */
+}
+/* セル（見出し・データ）の共通スタイル */
+.c-table--compare th,
+.c-table--compare td {
+  border: 1px solid #272727; /* セルごとの内側の線 */
+  padding: 10px; /* 余白はセルにのみ持たせる */
+}
+.c-table--compare th {
+  background-color: #e1ecff; /* 表見出し要素の背景色 */
+}
+/* 1列目（観点） */
+.c-table--compare th:nth-child(1),
+.c-table--compare td:nth-child(1) {
+  width: 20%;
+}
+/* スクロールを内包する親ラッパー */
+.c-table-scroll {
+  display: block; /* ブロック要素として定義 */
+  width: 100%; /* 親（ブログ本文）の幅に収める */
+  max-width: 100%; /* これ以上は絶対に広げない */
+  min-width: 0; /* 効かなかったけど一応キープ */
+  overflow-x: auto; /* はみ出た分を横スクロールにする */
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch; /* iOSで滑らかにスクロールさせる */
+  margin-bottom: 25px;
+  box-sizing: border-box; /* パディング等による拡張を防止 */
+  /* ★ここが超重要：親に「強制的にグリッド/ブロックのレイアウトを孤立させる」呪文 */
+  contain: inline-size;
+}
+/* テーブル自体の最小幅を確保（スマホでつぶれるのを防ぐ */
+.c-table--compare {
+  /* 親の幅（100%）と 530px のうち、「大きい方」を自動で採用する */
+  width: max(100%, 530px);
 }
 
 /* =====================================
