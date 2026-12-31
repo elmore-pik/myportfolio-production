@@ -72,7 +72,7 @@
   <?php
     // フロントページ（トップ）ではなく、かつスラッグが 'home' でもない場合、
     // あるいは 404エラーの場合にのみ、タイトルボックスを表示する
-    if ((!is_front_page() && !is_page('home')) || is_404()) :
+    if ((!is_front_page() && !is_page('home')) || is_tag() || isset($_GET['post_tag']) || is_archive() || is_404()) :
   ?>
     <div class="title-box">
         <div class="title-box__inner container">
@@ -101,11 +101,17 @@
                   } elseif (is_post_type_archive('works') || is_singular('works')) {
                     $main_title = $titles['works'][0];
                     $sub_title = $titles['works'][1];
-                  }
-                  // blog投稿タイプの一覧、または詳細ページの場合
-                  elseif (is_post_type_archive('blog') || is_singular('blog') || is_home()) {
-                    $main_title = $titles['blog'][0];
-                    $sub_title = $titles['blog'][1];
+                  } elseif (is_post_type_archive('blog') || is_singular('blog')) {
+                    $main_title = $titles['blog'][0]; // Blog
+                    $sub_title = $titles['blog'][1]; // ブログ
+                  } elseif (is_tag() || isset($_GET['post_tag'])) {
+                    if (isset($_GET['post_tag'])) {
+                      $term = get_term_by('slug', sanitize_text_field(wp_unslash($_GET['post_tag'])), 'post_tag');
+                    } else {
+                      $term = get_queried_object();
+                    }
+                    $main_title = 'Tag';
+                    $sub_title = $term ? 'タグ: ' . $term->name : '';
                   } elseif (is_404()) {
                     $main_title = '404 ERROR';
                     $sub_title = '404エラー';
