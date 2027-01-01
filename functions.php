@@ -705,47 +705,25 @@ function search_groupby_tags($groupby, $query) {
   return empty($groupby) ? "{$wpdb->posts}.ID" : $groupby;
 }
 
-// reCAPTCHA v3 のスクリプトを特定のページでのみ読み込む
-function enqueue_recaptcha_script() {
+// Turnstile のスクリプトをお問い合わせページだけで読み込む
+function enqueue_turnstile_script() {
   if (is_page('contact')) {
-    $site_key = '6LdAMi4sAAAAAEiHaeC8MfjZ1V4C9WyInbj6o4ui';
-
-    // 1. Googleの外部APIスクリプトを読み込む
-    wp_enqueue_script('google-recaptcha', 'https://www.google.com/recaptcha/api.js?render=' . $site_key, array(), null, true);
-
-    // 2. 自作の実行スクリプト（インラインスクリプト）を追加
-    $custom_js = "
-    grecaptcha.ready(function() {
-        var form = document.getElementById('contact-form');
-        if (!form) return;
-
-        var submitBtn = form.querySelector('input[name=\"btn_submit\"]');
-        if (!submitBtn) return;
-
-        // 送信ボタンのクリック
-        submitBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                grecaptcha.execute('" . $site_key . "', {action: 'submit'}).then(function(token) {
-                    // 既存の hidden を更新 or 生成
-                    var input = form.querySelector('input[name=\"g-recaptcha-response\"]');
-                    if (!input) {
-                        input = document.createElement('input');
-                        input.type = 'hidden';
-                        input.name = 'g-recaptcha-response';
-                        form.appendChild(input);
-                }
-                input.value = token;
-
-                // 値がセットされたことを確認してから送信
-                setTimeout(function() {
-                  form.requestSubmit(submitBtn);
-                }, 50);
-            });
-        });
-    });";
-
-    wp_add_inline_script('google-recaptcha', $custom_js);
+    wp_enqueue_script('cf-turnstile', 'https://challenges.cloudflare.com/turnstile/v0/api.js', [], null, true);
   }
 }
+add_action('wp_enqueue_scripts', 'enqueue_turnstile_script');
 
-add_action('wp_enqueue_scripts', 'enqueue_recaptcha_script');
+// Turnstile のトークンをサーバー側で確認する
+function verify_turnstile() {
+  $token = sanitize_text_field(wp_unslash($_POST['cf-turnstile-response'] ?? ''));
+  if ($token === '' || !defined('TURNSTILE_SECRET_KEY')) return false;
+
+  $response = wp_remote_post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+    'body'    => ['secret' => TURNSTILE_SECRET_KEY, 'response' => $token],
+    'timeout' => 10,
+  ]);
+  if (is_wp_error($response)) return false;
+
+  $result = json_decode(wp_remote_retrieve_body($response), true);
+  return !empty($result['success']);
+}
