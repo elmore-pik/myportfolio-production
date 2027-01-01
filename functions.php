@@ -155,10 +155,11 @@ function register_custom_post_types_and_taxonomies() {
         'hierarchical' => false,
         'label' => 'タグ',
         'show_ui' => true,
-    'show_in_rest' => true,
-    'show_admin_column' => true,
-    'rest_base' => 'tags',
-    'rest_controller_class' => 'WP_REST_Terms_Controller'
+        'show_in_rest' => true,
+        'show_admin_column' => true,
+        'rest_base' => 'tags',
+        'rest_controller_class' => 'WP_REST_Terms_Controller',
+        'rewrite' => array('slug' => 'tag'),
   ));
 }
 add_action('init', 'register_custom_post_types_and_taxonomies', 10);
