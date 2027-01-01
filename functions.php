@@ -406,7 +406,13 @@ add_action('template_include', function($template) {
         if ($new_template) return $new_template;
     }
 
-    // 3. Blog関連（一覧・タグ・日付・検索）
+    // 3. タグページは tag.php を使う
+    if (is_tag()) { // 今がタグページなら
+      $tag_template = locate_template(array('tag.php')); // テーマ内の tag.php を探して
+      if ($tag_template) return $tag_template;
+    }
+
+    // 4. Blog関連（一覧・タグ・日付・検索）
     // URLに post_type=blog があるか、blogのアーカイブページである場合
     if ((isset($_GET['post_type']) && $_GET['post_type'] === 'blog') || is_post_type_archive('blog')) {
         $blog_archive = locate_template(array('archive-blog.php'));
@@ -522,10 +528,10 @@ add_action('template_redirect', function() {
       $_POST['errors'] = $errors;
       return;
     }
-    
+
     // サニタイズ
     $clean = $sanitize_post($_POST);
-    
+
     // バリデーション
     $errors = validate_contact_form(
         $clean['username'] ?? '',
@@ -572,6 +578,14 @@ add_action('template_redirect', function() {
           $errors['nonce'] = '不正なアクセスです。もう一度入力してください。';
           $_POST['page_flag'] = 0;
           return;
+      }
+
+      // 送信時にTurnstileを確認する（必須）
+      if (!verify_turnstile()) {
+        error_log('[contact] submit: turnstile failed');
+        $_POST['page_flag'] = 0;
+        $_POST['errors'] = ['turnstile' => '認証に失敗しました。もう一度お試しください。'];
+        return;
       }
 
       // サニタイズ
