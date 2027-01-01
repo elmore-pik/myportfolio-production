@@ -307,12 +307,13 @@ function add_breadcrumb_json_ld() {
 
     // 3. 現在のページ名を決定
     if (is_search()) {
-        $name = '検索 : ' . get_search_query();
-        $url = home_url() . '/?s=' . get_search_query() . '&post_type=blog';
+        $name = '検索 : ' . get_search_query(false);
+        $url = add_query_arg(['s' => rawurlencode(get_search_query(false)), 'post_type' => 'blog'], home_url('/'));
     } elseif (isset($_GET['post_tag'])) {
-        $term = get_term_by('slug', $_GET['post_tag'], 'post_tag');
-        $name = $term ? $term->name : $_GET['post_tag'];
-        $url = add_query_arg(['post_tag' => $_GET['post_tag'], 'post_type' => 'blog'], home_url('/'));
+        $slug = sanitize_text_field(wp_unslash($_GET['post_tag']));
+        $term = get_term_by('slug', $slug, 'post_tag');
+        $name = $term ? $term->name : $slug;
+        $url = add_query_arg(['post_tag' => rawurlencode($slug), 'post_type' => 'blog'], home_url('/'));
     } elseif (is_tag()) {
         $name = single_tag_title('', false);
         $url = get_tag_link(get_queried_object_id());
@@ -330,6 +331,8 @@ function add_breadcrumb_json_ld() {
         $url = get_permalink();
     }
 
+
+
     // 4. 現在のページを最後に追加（アーカイブ一覧そのもの以外）
     if (!is_post_type_archive('blog') && !is_post_type_archive('works')) {
          $breadcrumbs[] = [
@@ -344,7 +347,7 @@ function add_breadcrumb_json_ld() {
         '@context' => 'https://schema.org',
         '@type' => 'BreadcrumbList',
         'itemListElement' => $breadcrumbs
-    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
+    ], JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
 }
 
 // 絵文字機能の無効化コード
