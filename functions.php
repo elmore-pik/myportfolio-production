@@ -629,18 +629,31 @@ add_action('template_redirect', function() {
 // wp_mail() が失敗したときの詳細ログ
 add_action('wp_mail_failed', function ($wp_error) {
     error_log("=== wp_mail_failed ===");
-    error_log("message: " . $wp_error->get_get_error_message());
+    error_log("message: " . $wp_error->get_error_message());
     error_log("data: " . print_r($wp_error->get_error_data(), true));
 });
 
-// カスタム投稿 blog のタグ・アーカイブ・検索を正しく機能させる＆タグ名も検索対象に含める
+// カスタム投稿 blog のタグ・アーカイブ・検索の制御
 function fix_blog_archive_query($query) {
     // 管理画面やメインクエリ以外は無視
     if (is_admin() || ! $query->is_main_query()) {
         return;
     }
 
-    // URLパラメータに post_type=blog がある場合のみ実行
+    // ?post_tag=xxxの場合
+    if (isset($_GET['post_tag'])) {
+      $query->set('post_type', array('blog'));
+      $query->set('tag', sanitize_text_field(wp_unslash($_GET['post_tag'])));
+      return;
+    }
+
+    // タグページの場合
+    if ($query->is_tag()) {
+      $query->set('post_type', array('blog'));
+      return;
+    }
+
+    // post_type=blog の月別・カテゴリー
     if(isset($_GET['post_type']) && $_GET['post_type'] === 'blog') {
         // タグ、日付（アーカイブ）、検索、カテゴリーの表示対象を blog に限定する
         if (is_tag() || is_date() || is_search() || is_category()) {
@@ -648,18 +661,22 @@ function fix_blog_archive_query($query) {
         }
     }
 
-    // 検索ページ（is_search）かつメインクエリの場合、タグ名も検索対象に含める
-    if (!is_admin() && $query->is_main_query() && $query->is_search()) {
-      add_filter('posts_join', 'search_join_tags');
-      add_filter('posts_where', 'search_where_tags');
-      add_filter('posts_groupby', 'search_groupby_tags');
+    // 検索（タグ名も対象にする）
+    if ($query->is_search()) {
+      if (isset($_GET['post_type']) && $_GET['post_type'] === 'blog') {
+        $query->set('post_type', 'blog');
+      }
+      add_filter('posts_join', 'search_join_tags', 10, 2);
+      add_filter('posts_where', 'search_where_tags', 10, 2);
+      add_filter('posts_groupby', 'search_groupby_tags', 10, 2);
     }
 }
 add_action('pre_get_posts', 'fix_blog_archive_query');
 
 // SQLの結合（タグテーブルをJOIN）
-function search_join_tags($join) {
+function search_join_tags($join, $query) {
   global $wpdb;
+  if (!$query->is_main_query() || !$query->is_search()) return $join;
   $join .= " LEFT JOIN {$wpdb->term_relationships} tr ON {$wpdb->posts}.ID = tr.object_id ";
   $join .= " LEFT JOIN {$wpdb->term_taxonomy} tt ON tr.term_taxonomy_id = tt.term_taxonomy_id ";
   $join .= " LEFT JOIN {$wpdb->terms} t ON tt.term_id = t.term_id ";
@@ -667,11 +684,10 @@ function search_join_tags($join) {
 }
 
 // SQLの検索条件（タイトル OR 本文 OR タグ名）
-function search_where_tags($where) {
+function search_where_tags($where, $query) {
   global $wpdb;
-  $search = get_search_query();
-
-    if ($search) {
+  if (!$query->is_main_query() || !$query->is_search()) return $where;
+    if (get_search_query(false)) {
       $where = preg_replace(
         "/\(\s*{$wpdb->posts}\.post_title\s+LIKE\s+(\'[^\']+\')\s*\)/",
         "({$wpdb->posts}.post_title LIKE $1) OR (t.name LIKE $1)",
@@ -682,12 +698,11 @@ function search_where_tags($where) {
 }
 
 // グループ化（重複記事を除外）
-function search_groupby_tags($groupby) {
+function search_groupby_tags($groupby, $query) {
   global $wpdb;
-  if (empty($groupby)) {
-    $groupby = "{$wpdb->posts}.ID";
-  }
-  return $groupby;
+  if (!$query->is_main_query() || !$query->is_search()) return $groupby;
+
+  return empty($groupby) ? "{$wpdb->posts}.ID" : $groupby;
 }
 
 // reCAPTCHA v3 のスクリプトを特定のページでのみ読み込む
