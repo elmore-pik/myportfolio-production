@@ -40,14 +40,9 @@ if (!empty($_POST['btn_confirm'])) {
         $page_flag = 0; // 入力画面でエラー表示
      }
 } elseif (!empty($_POST['btn_submit'])) {
-    // 送信処理を実行
-    if (function_exists('send_contact_mails')) {
-        send_contact_mails($_POST);
-    }
-
-    // 完了フラグを立てる
-    $page_flag = 2;
-
+    // 送信は functions.php が行う。ここに来るのは失敗した時だけ
+    $errors = $_POST['errors'] ?? array('mail' => '送信できませんでした。もう一度お試しください。');
+    $page_flag = 1; // 確認画面に戻す
 } elseif (!empty($_POST['btn_back'])) {
     $page_flag = 0; // 戻るボタンが押されたら入力画面へ
 } else {
@@ -55,7 +50,12 @@ if (!empty($_POST['btn_confirm'])) {
     $page_flag = 0;
 }
 
-// ③ 最後に「送信完了した時だけ」POSTを空にする
+// ④送信に成功すると ?page_flag=2 のURLに移動してくる
+if (isset($_GET['page_flag']) && $_GET['page_flag'] === '2') {
+    $page_flag = 2;
+}
+
+// ④ 最後に「送信完了した時だけ」POSTを空にする
 if ($page_flag === 2) {
     $_POST = array();
 }
@@ -81,7 +81,7 @@ if ($page_flag === 2) {
           <!-- formタグにnovalidate属性を追加して、ブラウザの組み込みバリデーションを無効 -->
           <form action="" method="post" novalidate>
               <!-- WordPress nonce hidden -->
-              <?php wp_nonce_field('contact_form_action', 'my_custom_nonce'); ?>
+              <?php wp_nonce_field('contact_form_action', 'contact_form_nonce'); ?>
 
               <div class="contact-box__list small-bottom">
                   <dl class="contact-box__item">
@@ -177,7 +177,7 @@ if ($page_flag === 2) {
 
             <form id="contact-form" action="" method="post">
              <!-- WordPress nonce hidden -->
-                <?php wp_nonce_field('contact_form_action', 'my_custom_nonce'); ?>
+                <?php wp_nonce_field('contact_form_action', 'contact_form_nonce'); ?>
 
                         <div class="contact-box__list small-bottom">
                             <dl class="contact-box__item">
@@ -197,6 +197,14 @@ if ($page_flag === 2) {
                                 <dd><p><?php echo nl2br(esc_html($clean['message'] ?? '')); ?></p></dd>
                             </dl>
                         </div>
+
+                        <!-- 送信エラーの表示 -->
+                        <?php foreach ($errors as $error): ?>
+                            <p class="error"><?php echo esc_html($error); ?></p>
+                        <?php endforeach; ?>
+
+                        <!-- Turnstileの認証欄 -->
+                        <div class="cf-turnstile" data-sitekey="0x4AAAAAAFntwuDKEbnAtBqA"></div>
 
                         <!-- ボタン部分 -->
                         <div class="confirm-box">
