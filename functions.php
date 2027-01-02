@@ -729,15 +729,34 @@ add_action('wp_enqueue_scripts', 'enqueue_turnstile_script');
 
 // Turnstile のトークンをサーバー側で確認する
 function verify_turnstile() {
-  $token = sanitize_text_field(wp_unslash($_POST['cf-turnstile-response'] ?? ''));
-  if ($token === '' || !defined('TURNSTILE_SECRET_KEY')) return false;
+  // ① 引換券を受け取る
+  $token = sanitize_text_field(wp_unslash($_POST['cf-turnstile-response'] ?? '')); // フォームから送られたトークンを取り出し、余分な文字を取り除きます。なければ空になります。
 
+  // ② 準備を確認する
+  if ($token === '') {
+    error_log('[contact] turnstile: token empty');
+    return false;
+  }
+  if (!defined('TURNSTILE_SECRET_KEY')) {
+    error_log('[contact] turnstile: secret key not defined');
+    return false;
+  }
+
+  // ③ Cloudflareに問い合わせる
   $response = wp_remote_post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
     'body'    => ['secret' => TURNSTILE_SECRET_KEY, 'response' => $token],
     'timeout' => 10,
   ]);
-  if (is_wp_error($response)) return false;
+  if (is_wp_error($response)) {
+    error_log('[contact] turnstile: ' . $response->get_error_message());
+    return false;
+  }
 
+  // ④ 返事を判定する
   $result = json_decode(wp_remote_retrieve_body($response), true);
-  return !empty($result['success']);
+  if (empty($result['success'])) {
+    error_log('[contact] turnstile errors: ' . implode(',', $result['error-codes'] ?? []));
+    return false;
+  }
+  return true;
 }
