@@ -50,12 +50,12 @@ if (!empty($_POST['btn_confirm'])) {
     $page_flag = 0;
 }
 
-// ④送信に成功すると ?page_flag=2 のURLに移動してくる
+// ④ 送信に成功すると ?page_flag=2 のURLに移動してくる
 if (isset($_GET['page_flag']) && $_GET['page_flag'] === '2') {
     $page_flag = 2;
 }
 
-// ④ 最後に「送信完了した時だけ」POSTを空にする
+// ⑤ 最後に「送信完了した時だけ」POSTを空にする
 if ($page_flag === 2) {
     $_POST = array();
 }
