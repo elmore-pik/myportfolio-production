@@ -122,19 +122,6 @@ if (!function_exists('send_contact_mails')) {
             error_log("ログ書き込みエラー: " . $e->getMessage());
         }
 
-        // Notionへの送信命令
-        if (function_exists('send_to_notion')) {
-            error_log("Notionへの送信を開始します");
-            send_to_notion(
-                $clean['username'],
-                $clean['userfurigana'],
-                $clean['useremail'],
-                $clean['message']
-            );
-        } else {
-            error_log("Notion送信関数 send_to_notion が見つかりません。notion.phpが読み込まれているか確認してください。");
-        }
-
         error_log("=== send_contact_mails() 終了 戻り値: " . (($auto_sent && $admin_sent) ? 'true' : 'false'));
         return ($auto_sent && $admin_sent);
     }
