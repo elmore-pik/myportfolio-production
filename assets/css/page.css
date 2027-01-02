@@ -140,7 +140,7 @@ select {
   display: flex;
 }
 .breadcrumb-box__list li:not(:last-child)::after {
-  content: "›";
+  content: "\203A";
   padding: 0 .6em;
 }
 
