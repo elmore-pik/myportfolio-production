@@ -4,18 +4,6 @@ if (!function_exists('send_contact_mails')) {
     function send_contact_mails($clean) {
         error_log("=== send_contact_mails() 開始 ===");
 
-        // --- ① reCAPTCHAの検証をここで行う ---
-        $recaptcha_secret = "6LdAMi4sAAAAALlD0w3wuL8JhrEh1VAlNmEqSi29";
-        $response = $_POST['g-recaptcha-response'] ?? '';
-        $verify = file_get_contents("https://www.google.com/recaptcha/api/siteverify?secret={$recaptcha_secret}&response={$response}");
-        $captcha_success = json_decode($verify);
-
-        if (!$captcha_success || !$captcha_success->success) {
-            error_log("reCAPTCHA検証失敗。送信を中止します。");
-            return false;
-        }
-        error_log("reCAPTCHA検証成功 スコア: " . ($captcha_success->score ?? '不明'));
-
         // $cleanの初期化とバリデーション
         if (!is_array($clean)) {
             error_log("send_contact_mails: \$clean が配列ではありません");
